@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+build/
+
+# User-specific game path override
+Directory.Build.user.props
+
+# Visual Studio / Rider
+.vs/
+*.user
+*.suo
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
