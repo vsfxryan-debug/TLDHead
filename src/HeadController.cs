@@ -88,9 +88,10 @@ namespace TLDHead
 
         private void ApplyTracking(TrackingData data)
         {
-            float yaw   = _cfg!.LockYaw.Value   ? 0f : (float)data.Yaw   * _cfg.SensitivityYaw.Value;
-            float pitch = _cfg.LockPitch.Value   ? 0f : (float)data.Pitch * _cfg.SensitivityPitch.Value;
-            float roll  = _cfg.LockRoll.Value    ? 0f : (float)data.Roll  * _cfg.SensitivityRoll.Value;
+            float glob = _cfg!.GlobalSensitivity.Value;
+            float yaw   = _cfg.LockYaw.Value   ? 0f : _cfg.YawAxis.Evaluate((float)data.Yaw, glob);
+            float pitch = _cfg.LockPitch.Value ? 0f : _cfg.PitchAxis.Evaluate((float)data.Pitch, glob);
+            float roll  = _cfg.LockRoll.Value  ? 0f : _cfg.RollAxis.Evaluate((float)data.Roll, glob);
 
             // Build target rotation as an offset from the neutral pose.
             // Euler order: yaw (Y) → pitch (X) → roll (Z)

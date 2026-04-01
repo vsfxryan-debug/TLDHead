@@ -23,9 +23,10 @@ namespace TLDHead.Config
         public ConfigEntry<bool> DebugLogBones { get; }
 
         // ── Sensitivity ─────────────────────────────────────────────────────
-        public ConfigEntry<float> SensitivityYaw   { get; }
-        public ConfigEntry<float> SensitivityPitch { get; }
-        public ConfigEntry<float> SensitivityRoll  { get; }
+        public ConfigEntry<float> GlobalSensitivity { get; }
+        public AxisConfig YawAxis { get; }
+        public AxisConfig PitchAxis { get; }
+        public AxisConfig RollAxis { get; }
 
         // ── Axis locks ──────────────────────────────────────────────────────
         public ConfigEntry<bool> LockYaw   { get; }
@@ -60,9 +61,14 @@ namespace TLDHead.Config
                 "When true, logs every Transform name in the player hierarchy once on load. " +
                 "Use this to find the correct BoneName value.");
 
-            SensitivityYaw   = cfg.Bind("Sensitivity", "Yaw",   1.0f, new ConfigDescription("Yaw multiplier.",   new AcceptableValueRange<float>(0.1f, 5f)));
-            SensitivityPitch = cfg.Bind("Sensitivity", "Pitch", 1.0f, new ConfigDescription("Pitch multiplier.", new AcceptableValueRange<float>(0.1f, 5f)));
-            SensitivityRoll  = cfg.Bind("Sensitivity", "Roll",  1.0f, new ConfigDescription("Roll multiplier.",  new AcceptableValueRange<float>(0.1f, 5f)));
+            GlobalSensitivity = cfg.Bind(
+                "Sensitivity", "GlobalMultiplier", 1.0f,
+                new ConfigDescription("Global multiplier applied to all rotation axes.",
+                    new AcceptableValueRange<float>(0.1f, 5f)));
+
+            YawAxis   = new AxisConfig(cfg, "Yaw",   90f, 180f, 1.5f);
+            PitchAxis = new AxisConfig(cfg, "Pitch", 90f,  90f, 1.0f);
+            RollAxis  = new AxisConfig(cfg, "Roll",  90f,  90f, 1.0f);
 
             LockYaw   = cfg.Bind("AxisLocks", "LockYaw",   false, "Disable yaw (left/right) tracking.");
             LockPitch = cfg.Bind("AxisLocks", "LockPitch", false, "Disable pitch (up/down) tracking.");
